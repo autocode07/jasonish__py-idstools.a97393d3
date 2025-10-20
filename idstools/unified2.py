@@ -950,14 +950,6 @@ class SpoolEventReader(object):
             directory, prefix, init_filename=init_filename,
             init_offset=init_offset, rollover_hook=self.rollover_hook)
 
-    def rollover_hook(self, closed, opened):
-        if closed:
-            LOG.info("Closed file %s, opened file %s", closed, opened)
-        else:
-            LOG.info("Opened file %s", opened)
-        if closed and self.delete:
-            self.delete_on_next.append(closed)
-
     def next(self):
         """Return the next :class:`.Event`.
 
