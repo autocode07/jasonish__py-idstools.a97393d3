@@ -165,12 +165,17 @@ class Rule(dict):
         return "%s;" % "; ".join(options)
 
 def remove_option(rule, name):
-    rule["options"] = [
-        option for option in rule["options"] if option["name"] != name]
+    """Remove an option with the given name from the rule."""
+    # Filter out options with the specified name
+    rule["options"] = [option for option in rule["options"] if option["name"] != name]
+    
+    # Rebuild the rule string with the updated options
     new_rule_string = "%s%s (%s)" % (
         "" if rule.enabled else "# ",
         rule["header"].strip(),
-        rule.rebuild_options());
+        rule.rebuild_options())
+    
+    # Parse and return the new rule
     return parse(new_rule_string, rule["group"])
 
 def add_option(rule, name, value, index=None):
