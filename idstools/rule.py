@@ -374,7 +374,7 @@ def parse_file(filename, group=None):
 
     :returns: A list of :py:class:`.Rule` instances, one for each rule parsed
     """
-    with io.open(filename, encoding="utf-8") as fileobj:
+    with open(filename, 'r') as fileobj:
         return parse_fileobj(fileobj, group)
 
 class FlowbitResolver(object):
